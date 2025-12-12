@@ -1,0 +1,123 @@
+/* Reset وتنسيق أساسي */
+body {
+    padding: 0;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #1C1924;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    text-align: center;
+    color: #FFFFFF;
+}
+
+/* البطاقة */
+.card {
+            display: flex;
+            width: 100%;
+            max-width: 1100px;
+            background-color: #292138; /* لون خلفية البطاقة البنفسجي الغامق */
+            border-radius: 10px;
+            overflow: hidden; /* مهم لاحتواء الصورة داخل الحدود المستديرة */
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            direction: ltr; /* لضمان أن التخطيط يبدأ من اليسار */
+}
+
+.image-header-desktop{
+    height: 100%;
+    width: auto;
+}
+
+.stat-item{
+    text-align: left;
+}
+
+.stat-item h2{
+    font-size: 28px;
+    color: #FFFFFF;
+    font-weight: 700;
+    margin: 0;
+}
+
+.stat-item span{
+    display: block;
+    font-size: 12px;
+    margin-top: 5;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* تنسيق الكلمة المميزة (insights) */
+.highlight {
+    color: #A855F7; /* لون البنفسجي الفاتح */
+    font-weight: 700;
+}
+
+        /* تنسيق النص الوصفي */
+.text-content p {
+    color: #D1D5DB;
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 50px; /* مسافة كبيرة قبل الإحصائيات */
+}
+        
+        /* ====================================
+           قسم الإحصائيات
+           ==================================== */
+.stats-container {
+    display: flex;
+    gap: 100px; /* مسافة بين كل عمود إحصائية */
+}
+
+.text-content {
+    flex: 1; /* يأخذ نصف المساحة المتاحة */
+    padding: 60px; /* المسافة الداخلية حول النص */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* دفع الإحصائيات للأسفل */
+    color: #FFFFFF;
+}
+
+        /* تنسيق العنوان */
+.text-content h1 {
+    font-size: 38px;
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+/* ====================================
+   العمود الأيمن (الصورة)
+   ==================================== */
+.image-column {
+    flex: 1; /* يجب أن يكون هذا الصنف في HTML حول عنصر الصورة <img> */
+    min-height: 450px;
+    
+    /* 1. التصحيح الأهم: لتثبيت موقع العنصر الوهمي ::before */
+    position: relative; 
+}
+
+/* 2. تطبيق التأثير البنفسجي على العنصر الوهمي للحاوية image-column */
+.image-column::before { 
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    
+    /* 3. تصحيح اللون للبنفسجي المطابق للتصميم */
+    background-color: rgba(168, 85, 247, 0.4); 
+    
+    /* 4. الخاصية المسؤولة عن دمج اللون مع الصورة */
+    mix-blend-mode: multiply;
+}
+
+/* 5. تأكد من أن الصورة تملأ الحاوية */
+.image-column img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
